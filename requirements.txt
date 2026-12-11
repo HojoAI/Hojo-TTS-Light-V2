@@ -1,0 +1,32 @@
+# Minimal pip deps for Hojo-TTS-Light-V2 inference (GPU + CPU/ONNX).
+#
+# Create env:
+#   conda create -n hojo-tts python=3.10 -y
+#   conda activate hojo-tts
+#
+# Install hf
+#   python -m pip install -U huggingface_hub
+#
+# Install PyTorch first (pick CUDA / CPU wheel for your machine):
+#   pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+#   # CPU-only:
+#   # pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+#
+# Then:
+#   pip install -r requirements.txt
+#
+# System library for soundfile (Ubuntu/Debian):
+#   sudo apt-get install -y libsndfile1
+
+numpy==1.26.4
+soundfile==0.13.1
+safetensors==0.8.0
+transformers==4.57.3
+sentencepiece==0.2.1
+absl-py==2.5.1
+tqdm==4.67.1
+onnxruntime==1.23.2
+peft==0.19.1
+lightning==2.6.6
+cattrs==26.2.1
+wandb==0.31.3
