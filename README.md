@@ -132,3 +132,40 @@ V2 focuses on English and Mandarin. Very long sentences and utterances with larg
 *Hojo-TTS-Light V2 Technical Report.*
 
 <!-- Release edit: Add the public report URL and citation after public author details are confirmed. Confirm license coverage for this V2 code and its model weights and add the applicable license link(s). -->
+
+
+## Environment Setup
+
+Refer to [`requirements.txt`](./requirements.txt) to build the environment.
+
+## Download Model
+
+```bash
+bash dowload_model_from_hf.sh
+```
+
+## Inference
+
+### Using CUDA
+
+```bash
+python infer.py \
+  --hf_model "${MODEL_PATH:-./exported}" \
+  --diffusion_steps "${DIFFUSION_STEPS:-1}" \
+  --text "Lions hunt their prey with sprints, whereas wolves take advantage of their stamina." \
+  --reference_audio "${REFERENCE_AUDIO:-ref.wav}" \
+  --output_path "${OUTPUT_AUDIO:-output.wav}"
+```
+
+### Using CPU
+
+```bash
+cd onnx
+
+python infer.py \
+  --hf_model "${MODEL_PATH:-./exported}" \
+  --diffusion_steps "${DIFFUSION_STEPS:-1}" \
+  --text "Lions hunt their prey with sprints, whereas wolves take advantage of their stamina." \
+  --reference_audio "${REFERENCE_AUDIO:-ref.wav}" \
+  --output_path "${OUTPUT_AUDIO:-output.wav}"
+```
