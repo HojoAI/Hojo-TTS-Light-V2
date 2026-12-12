@@ -2,7 +2,7 @@
 
 # Hojo-TTS-Light V2
 
-**Lightweight streaming text-to-speech with zero-shot voice cloning in English and Mandarin.**
+**Lightweight streaming text-to-speech model with zero-shot voice cloning.**
 
 [Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Try it](#try-it) · [Benchmarks](#benchmarks) · [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues)
 
