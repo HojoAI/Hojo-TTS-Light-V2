@@ -2,22 +2,16 @@
 
 # Hojo-TTS-Light V2
 
-**Lightweight streaming text-to-speech model with zero-shot voice cloning.**
+**Lightweight streaming text-to-speech with zero-shot voice cloning in English and Mandarin.**
 
 [Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Try it](#try-it) · [Benchmarks](#benchmarks) · [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues)
 
 </div>
 
-| Mean first-audio latency¹ | Real-time factor¹ | Seed-EN WER | Seed-ZH CER |
-| :---: | :---: | :---: | :---: |
-| **11.9 ms** | **0.032** | **1.85%** | **1.19%** |
-
-¹ Results from the technical report's streaming benchmark. Latency and throughput depend on hardware, runtime, and input.
-
 Hojo-TTS-Light V2 generates **24 kHz streaming audio** from text, a reference recording, and its transcript. It can synthesize new speech in the reference speaker's voice without per-speaker fine-tuning. The compact model is designed for applications where the time to first audio matters, such as voice agents and interactive speech interfaces.
 
-- **Fast first audio.** V2 had the lowest mean and P95 first-audio latency among the systems compared in the report's efficiency benchmark.
-- **Clear speech with strong voice similarity.** V2 had the lowest WER or CER on all four test sets among the reported voice-cloning systems. Its speaker similarity ranked second on all four.
+- **Fast first audio.** V2 reached **11.9 ms** mean first-audio latency and **0.032** real-time factor in the report's efficiency benchmark, with the lowest mean and P95 first-audio latency among the systems compared.
+- **Clear speech with strong voice similarity.** V2 achieved **1.85% WER** on Seed-EN and **1.19% CER** on Seed-ZH. It had the lowest error rate and ranked second in speaker similarity across all four test sets among the reported voice-cloning systems.
 - **Compact, streaming architecture.** An **86.5M-parameter language model** generates speech frame by frame at **12.5 Hz** with a **70.5M-parameter diffusion head**. Together, they account for **157M parameters**. The acoustic codec and speaker encoder are separate components.
 
 ## Try it
@@ -39,24 +33,44 @@ Testing V2 in a voice pipeline? Share your hardware, runtime, first-audio latenc
 
 ## Benchmarks
 
-### Zero-shot voice cloning
+### Intelligibility and speaker similarity
 
-| Test set | Error rate ↓ | Speaker similarity ↑ |
-| --- | ---: | ---: |
-| LibriSpeech-PC | 1.96% WER | 0.724 |
-| Seed-EN | 1.85% WER | 0.711 |
-| Seed-ZH | 1.19% CER | 0.754 |
-| Seed-Hard | 14.67% CER | 0.722 |
+<table align="center">
+  <thead>
+    <tr>
+      <th scope="col">Test set</th>
+      <th scope="col" align="center">WER ↓</th>
+      <th scope="col" align="center">CER ↓</th>
+      <th scope="col" align="center">SIM ↑</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">LibriSpeech-PC</th><td align="center">1.96%</td><td align="center">–</td><td align="center">0.724</td></tr>
+    <tr><th scope="row">Seed-EN</th><td align="center">1.85%</td><td align="center">–</td><td align="center">0.711</td></tr>
+    <tr><th scope="row">Seed-ZH</th><td align="center">–</td><td align="center">1.19%</td><td align="center">0.754</td></tr>
+    <tr><th scope="row">Seed-Hard</th><td align="center">–</td><td align="center">14.67%</td><td align="center">0.722</td></tr>
+  </tbody>
+</table>
 
-WER is word error rate and CER is character error rate. Speaker similarity is the cosine similarity between embeddings of ground-truth and synthesized speech. See Table 3 of the *Hojo-TTS-Light V2 Technical Report* for the comparison and evaluation setup.
+WER is word error rate and CER is character error rate. Speaker similarity (SIM) is the cosine similarity between embeddings of ground-truth and synthesized speech. See Table 3 of the *Hojo-TTS-Light V2 Technical Report* for the comparison and evaluation setup.
 
-### Streaming efficiency
+### Deployment efficiency
 
-| Mean first audio ↓ | Median ↓ | P95 ↓ | Real-time factor ↓ |
-| ---: | ---: | ---: | ---: |
-| 11.9 ms | 11.8 ms | 12.3 ms | 0.032 |
+<table align="center">
+  <thead>
+    <tr>
+      <th scope="col" align="center">Mean first-audio latency ↓</th>
+      <th scope="col" align="center">P50 ↓</th>
+      <th scope="col" align="center">P95 ↓</th>
+      <th scope="col" align="center">RTF ↓</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><strong>11.9 ms</strong></td><td align="center">11.8 ms</td><td align="center">12.3 ms</td><td align="center"><strong>0.032</strong></td></tr>
+  </tbody>
+</table>
 
-Real-time factor is synthesis time divided by generated audio duration. Results are from Table 5 of the technical report.
+Real-time factor (RTF) is synthesis time divided by generated audio duration. Results are from Table 5 of the technical report. Latency and throughput depend on hardware, runtime, and input.
 
 ## Architecture and training
 
