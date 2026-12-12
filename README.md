@@ -2,13 +2,13 @@
 
 # Hojo-TTS-Light V2
 
-**Lightweight streaming text-to-speech with zero-shot voice cloning in English and Mandarin.**
+**Lightweight streaming text-to-speech model with zero-shot voice cloning.**
 
 [Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Try it](#try-it) · [Benchmarks](#benchmarks) · [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues)
 
 </div>
 
-Hojo-TTS-Light V2 generates **24 kHz streaming audio** from text, a reference recording, and its transcript. It can synthesize new speech in the reference speaker's voice without per-speaker fine-tuning. The compact model is designed for applications where the time to first audio matters, such as voice agents and interactive speech interfaces.
+Hojo-TTS-Light V2 streams synthesized speech in the voice of a reference speaker. It takes target text, a reference recording, and its transcript, with no per-speaker fine-tuning required. The compact model is designed for applications where the time to first audio matters, such as voice agents and interactive speech interfaces.
 
 - **Fast first audio.** V2 reached **11.9 ms** mean first-audio latency and **0.032** real-time factor in the report's efficiency benchmark, with the lowest mean and P95 first-audio latency among the systems compared.
 - **Clear speech with strong voice similarity.** V2 achieved **1.85% WER** on Seed-EN and **1.19% CER** on Seed-ZH. It had the lowest error rate and ranked second in speaker similarity across all four test sets among the reported voice-cloning systems.
@@ -46,6 +46,49 @@ Testing V2 in a voice pipeline? Share your hardware, runtime, first-audio latenc
   </thead>
   <tbody>
     <tr><th scope="row">LibriSpeech-PC</th><td align="center">1.96%</td><td align="center">–</td><td align="center">0.724</td></tr>
+    <tr><th scope="row">Seed-EN</th><td align="center">1.85%</td><td align="center">–</td><td align="center">0.711</td></tr>
+    <tr><th scope="row">Seed-ZH</th><td align="center">–</td><td align="center">1.19%</td><td align="center">0.754</td></tr>
+    <tr><th scope="row">Seed-Hard</th><td align="center">–</td><td align="center">14.67%</td><td align="center">0.722</td></tr>
+  </tbody>
+</table>
+
+WER is word error rate and CER is character error rate. Speaker similarity (SIM) is the cosine similarity between embeddings of ground-truth and synthesized speech. See Table 3 of the *Hojo-TTS-Light V2 Technical Report* for the comparison and evaluation setup.
+
+### Deployment efficiency
+
+<table align="center">
+  <thead>
+    <tr>
+      <th scope="col" align="center">Mean first-audio latency ↓</th>
+      <th scope="col" align="center">P50 ↓</th>
+      <th scope="col" align="center">P95 ↓</th>
+      <th scope="col" align="center">RTF ↓</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><strong>11.9 ms</strong></td><td align="center">11.8 ms</td><td align="center">12.3 ms</td><td align="center"><strong>0.032</strong></td></tr>
+  </tbody>
+</table>
+
+Real-time factor (RTF) is synthesis time divided by generated audio duration. Results are from Table 5 of the technical report. Latency and throughput depend on hardware, runtime, and input.
+
+## Architecture and training
+
+A causal language model conditions a flow-matching Diffusion Transformer on the text, reference audio, and speaker embedding. A frozen acoustic codec decodes the resulting continuous VAE latents into a waveform. The continuous representation gives the generative head room to model fine acoustic detail.
+
+**Stop-Aware RL** trains the model to stop at the right point. It targets extra words or characters at the end of an utterance, missing final text, and excess audio duration. After supervised fine-tuning, this stage reduced Seed-EN WER from **2.25% to 1.85%** and Seed-ZH CER from **1.65% to 1.19%**.
+
+**Few-step distillation** gives developers a way to trade off sampling cost and voice similarity. In the report, a one-step student achieved **1.86% WER** on Seed-EN and **1.13% CER** on Seed-ZH, with lower speaker similarity than the 10-step teacher. See the [Hugging Face model card](https://huggingface.co/HojoAI/Hojo-TTS-Light) for the full breakdown.
+
+## Limitations
+
+V2 focuses on English and Mandarin. Very long sentences and utterances with large shifts in prosody can be challenging. Use reference recordings with the speaker's permission and disclose synthesized speech where listeners could mistake it for a real recording.
+
+## Technical report
+
+*Hojo-TTS-Light V2 Technical Report.*
+
+<!-- Release edit: Add the public report URL and citation after public author details are confirmed. Confirm license coverage for this V2 code and its model weights and add the applicable license link(s). -->
     <tr><th scope="row">Seed-EN</th><td align="center">1.85%</td><td align="center">–</td><td align="center">0.711</td></tr>
     <tr><th scope="row">Seed-ZH</th><td align="center">–</td><td align="center">1.19%</td><td align="center">0.754</td></tr>
     <tr><th scope="row">Seed-Hard</th><td align="center">–</td><td align="center">14.67%</td><td align="center">0.722</td></tr>
