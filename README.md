@@ -109,7 +109,7 @@ WER is word error rate and CER is character error rate. Speaker similarity (SIM)
     </tr>
   </thead>
   <tbody>
-    <tr><td align="center"><strong>11.9 ms</strong></td><td align="center">11.8 ms</td><td align="center">12.3 ms</td><td align="center"><strong>0.032</strong></td></tr>
+    <tr><td align="center"><strong>11.9 ms</strong></td><td align="center"><strong>11.8 ms</strong>strong></td><td align="center"><strong>12.3 ms</strong>strong></td><td align="center"><strong>0.032</strong></td></tr>
   </tbody>
 </table>
 
