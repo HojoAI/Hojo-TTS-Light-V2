@@ -24,10 +24,18 @@ Hojo-TTS-Light V2 streams synthesized speech in the voice of a reference speaker
 
 Try a short sentence containing a time or a number, which makes the output easy to check by ear.
 
-| Language | Example target text |
-| --- | --- |
-| English | The next train leaves at 7:45 from platform two. |
-| Mandarin | 下一班列车将在七点四十五分从二号站台出发。 |
+<table align="center">
+  <thead>
+    <tr>
+      <th scope="col">Language</th>
+      <th scope="col">Example target text</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">English</th><td>The next train leaves at 7:45 from platform two.</td></tr>
+    <tr><th scope="row">Mandarin</th><td>下一班列车将在七点四十五分从二号站台出发。</td></tr>
+  </tbody>
+</table>
 
 Testing V2 in a voice pipeline? Share your hardware, runtime, first-audio latency, and real-time factor in [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues).
 
