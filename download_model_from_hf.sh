@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# bash dowload.sh
+# bash download_model_from_hf.sh
 
 output_dir="${1:-./exported}"
 

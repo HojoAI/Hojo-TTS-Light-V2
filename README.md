@@ -149,7 +149,7 @@ Refer to [`requirements.txt`](./requirements.txt) to build the environment.
 ## Download Model
 
 ```bash
-bash dowload_model_from_hf.sh
+bash download_model_from_hf.sh
 ```
 
 ## Inference
