@@ -30,3 +30,4 @@ peft==0.19.1
 lightning==2.6.6
 cattrs==26.2.1
 wandb==0.31.3
+loguru==0.8.0
