@@ -5,6 +5,16 @@ DiT / VAE / Qwen with ORT graphs from ``$HF_MODEL/onnx``.
 """
 
 import os
+import sys
+from pathlib import Path
+
+# Allow `cd onnx && python infer.py` without exporting PYTHONPATH.
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+_ONNX = Path(__file__).resolve().parent
+if str(_ONNX) not in sys.path:
+    sys.path.insert(0, str(_ONNX))
 
 # CPU thread defaults (must be set before numpy / torch / ORT init).
 os.environ.setdefault("OMP_NUM_THREADS", "4")
@@ -16,7 +26,6 @@ import argparse
 import json
 import time
 from contextlib import closing
-from pathlib import Path
 
 import soundfile as sf
 import torch
