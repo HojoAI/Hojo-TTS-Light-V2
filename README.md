@@ -4,7 +4,7 @@
 
 **Lightweight streaming TTS model with zero-shot voice cloning.**
 
-[Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Try it](#try-it) · [Benchmarks](#benchmarks) · [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues)
+[Paper](https://arxiv.org/pdf/2612.20795) · [Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Try it](#try-it) · [Benchmarks](#benchmarks) · [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues)
 
 </div>
 
@@ -92,7 +92,7 @@ V2 focuses on English and Mandarin. Very long sentences and utterances with larg
 
 ## Technical report
 
-*Hojo-TTS-Light V2 Technical Report.*
+[Hojo-TTS-Light V2 Technical Report (arXiv PDF)](https://arxiv.org/pdf/2612.20795)
 
 <!-- Release edit: Add the public report URL and citation after public author details are confirmed. Confirm license coverage for this V2 code and its model weights and add the applicable license link(s). -->
 
