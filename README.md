@@ -14,6 +14,12 @@ Hojo-TTS-Light V2 supports real-time, streaming speech synthesis in a reference 
 - **Clear speech with strong speaker similarity** V2 achieves **1.85% WER** on Seed-EN and **1.19% CER** on Seed-ZH. It performs the best intelligibility and ranks second in speaker similarity across all four testing-sets among the lightweight voice-cloning systems.
 - **Compact, streaming architecture** An **86.5M-parameter language model** causally generates speech frames at **12.5 Hz** with a **70.5M-parameter diffusion head**. Together, they account for **157M parameters**. The acoustic codec and speaker encoder are separate components.
 
+## Demo
+
+> Prompt samples are drawn from the seed-tts test set, and the synthesized results are shown below.
+
+https://github.com/user-attachments/assets/d6bdd8f6-3112-4ceb-85c7-eaa875f43ab9
+
 ## Try it
 
 <!-- Release edit: Add the tested V2 setup and inference commands here. Link directly to the 12.5 Hz checkpoint and, if available, the official demo or approved audio samples near the top. -->
@@ -131,12 +137,6 @@ python infer.py \
   --reference_audio "${REFERENCE_AUDIO:-ref.wav}" \
   --output_path "${OUTPUT_AUDIO:-output.wav}"
 ```
-
-## Demo
-
-> Prompt samples are drawn from the seed-tts test set, and the synthesized results are shown below.
-
-https://github.com/user-attachments/assets/d6bdd8f6-3112-4ceb-85c7-eaa875f43ab9
 
 
 ## Citation
