@@ -136,7 +136,7 @@ python infer.py \
 
 > Prompt samples are drawn from the seed-tts test set, and the synthesized results are shown below.
 
-<video controls width="720" src="./assets/demo.mp4"></video>
+https://github.com/user-attachments/assets/d6bdd8f6-3112-4ceb-85c7-eaa875f43ab9
 
 
 ## Citation
