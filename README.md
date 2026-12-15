@@ -2,25 +2,25 @@
 
 # Hojo-TTS-Light V2
 
-**Lightweight streaming text-to-speech model with zero-shot voice cloning.**
+**Lightweight streaming TTS model with zero-shot voice cloning.**
 
 [Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Try it](#try-it) · [Benchmarks](#benchmarks) · [GitHub Issues](https://github.com/HojoAI/Hojo-TTS-Light/issues)
 
 </div>
 
-Hojo-TTS-Light V2 streams synthesized speech in the voice of a reference speaker. It takes target text, a reference recording, and its transcript, with no per-speaker fine-tuning required. The compact model is designed for applications where the time to first audio matters, such as voice agents and interactive speech interfaces.
+Hojo-TTS-Light V2 supports real-time, streaming speech synthesis in a reference speaker’s voice. It takes target text and a reference recording as inputs. The compact model is designed for applications where the time to first audio matters, such as voice agents and interactive speech interfaces.
 
-- **Fast first audio.** V2 reached **11.9 ms** mean first-audio latency and **0.032** real-time factor in the report's efficiency benchmark, with the lowest mean and P95 first-audio latency among the systems compared.
-- **Clear speech with strong voice similarity.** V2 achieved **1.85% WER** on Seed-EN and **1.19% CER** on Seed-ZH. It had the lowest error rate and ranked second in speaker similarity across all four test sets among the reported voice-cloning systems.
-- **Compact, streaming architecture.** An **86.5M-parameter language model** generates speech frame by frame at **12.5 Hz** with a **70.5M-parameter diffusion head**. Together, they account for **157M parameters**. The acoustic codec and speaker encoder are separate components.
+- **Fast first audio** V2 reaches **11.9 ms** mean first-audio latency and **0.032** real-time factor in the report's efficiency benchmark, with the lowest mean and P95 first-audio latency among the systems compared.
+- **Clear speech with strong speaker similarity** V2 achieves **1.85% WER** on Seed-EN and **1.19% CER** on Seed-ZH. It performs the best intelligibility and ranks second in speaker similarity across all four testing-sets among the lightweight voice-cloning systems.
+- **Compact, streaming architecture** An **86.5M-parameter language model** causally generates speech frames at **12.5 Hz** with a **70.5M-parameter diffusion head**. Together, they account for **157M parameters**. The acoustic codec and speaker encoder are separate components.
 
 ## Try it
 
 <!-- Release edit: Add the tested V2 setup and inference commands here. Link directly to the 12.5 Hz checkpoint and, if available, the official demo or approved audio samples near the top. -->
 
 1. Select the **12.5 Hz Hojo-TTS-Light V2** checkpoint on [Hugging Face](https://huggingface.co/HojoAI/Hojo-TTS-Light).
-2. Prepare a reference recording you have permission to use and its matching transcript.
-3. Pass the recording, transcript, and new text to the V2 inference code. Enable streaming to evaluate how quickly the first audio chunk arrives.
+2. Prepare a reference recording.
+3. Pass the recording and the target text to the V2 inference code. Enable streaming to evaluate how quickly the first audio chunk arrives.
 
 Try a short sentence containing a time or a number, which makes the output easy to check by ear.
 
@@ -60,13 +60,12 @@ Testing V2 in a voice pipeline? Share your hardware, runtime, first-audio latenc
   </tbody>
 </table>
 
-WER is word error rate and CER is character error rate. Speaker similarity (SIM) is the cosine similarity between embeddings of ground-truth and synthesized speech. See Table 3 of the *Hojo-TTS-Light V2 Technical Report* for the comparison and evaluation setup.
-
 ### Deployment efficiency
 
 <table align="center">
   <thead>
     <tr>
+      <th scope="col" align="center">Device</th>
       <th scope="col" align="center">Mean first-audio latency ↓</th>
       <th scope="col" align="center">P50 ↓</th>
       <th scope="col" align="center">P95 ↓</th>
@@ -74,19 +73,18 @@ WER is word error rate and CER is character error rate. Speaker similarity (SIM)
     </tr>
   </thead>
   <tbody>
-    <tr><td align="center"><strong>11.9 ms</strong></td><td align="center"><strong>11.8 ms</strong></td><td align="center"><strong>12.3 ms</strong></td><td align="center"><strong>0.032</strong></td></tr>
+    <tr><td align="center"><strong>RTX 4090</strong></td><td align="center"><strong>11.9 ms</strong></td><td align="center"><strong>11.8 ms</strong></td><td align="center"><strong>12.3 ms</strong></td><td align="center"><strong>0.032</strong></td></tr>
+    <tr><td align="center"><strong>Intel Xeon</strong></td><td align="center"><strong>105.1 ms</strong></td><td align="center"><strong>102.6ms</strong></td><td align="center"><strong>126.5ms</strong></td><td align="center"><strong>0.71</strong></td></tr>
   </tbody>
 </table>
 
-Real-time factor (RTF) is synthesis time divided by generated audio duration. Results are from Table 5 of the technical report. Latency and throughput depend on hardware, runtime, and input.
-
 ## Architecture and training
 
-A causal language model conditions a flow-matching Diffusion Transformer on the text, reference audio, and speaker embedding. A frozen acoustic codec decodes the resulting continuous VAE latents into a waveform. The continuous representation gives the generative head room to model fine acoustic detail.
+A causal language model conditions a DiT on the text, reference audio, and speaker embedding. A frozen acoustic codec decodes the continuous VAE latents into a waveform. The continuous representation gives the generative head room to model fine acoustic detail.
 
-**Stop-Aware RL** trains the model to stop at the right point. It targets extra words or characters at the end of an utterance, missing final text, and excess audio duration. After supervised fine-tuning, this stage reduced Seed-EN WER from **2.25% to 1.85%** and Seed-ZH CER from **1.65% to 1.19%**.
+**Stop-Aware RL** trains the model to stop at the right point. It targets extra words or characters at the end of an utterance, missing final text, and extra audio duration. After Stop-aware RL, Seed-EN WER reduces from **2.25% to 1.85%** and Seed-ZH CER from **1.65% to 1.19%**.
 
-**Few-step distillation** gives developers a way to trade off sampling cost and voice similarity. In the report, a one-step student achieved **1.86% WER** on Seed-EN and **1.13% CER** on Seed-ZH, with lower speaker similarity than the 10-step teacher. See the [Hugging Face model card](https://huggingface.co/HojoAI/Hojo-TTS-Light) for the full breakdown.
+**Few-step distillation** gives developers a way to trade off sampling cost and speech quality. A one-step student model achieves **1.86% WER** on Seed-EN and **1.13% CER** on Seed-ZH, with lower speaker similarity than the 10-step teacher model. See the [Hugging Face model card](https://huggingface.co/HojoAI/Hojo-TTS-Light) for the full breakdown.
 
 ## Limitations
 
@@ -97,50 +95,6 @@ V2 focuses on English and Mandarin. Very long sentences and utterances with larg
 *Hojo-TTS-Light V2 Technical Report.*
 
 <!-- Release edit: Add the public report URL and citation after public author details are confirmed. Confirm license coverage for this V2 code and its model weights and add the applicable license link(s). -->
-    <tr><th scope="row">Seed-EN</th><td align="center">1.85%</td><td align="center">–</td><td align="center">0.711</td></tr>
-    <tr><th scope="row">Seed-ZH</th><td align="center">–</td><td align="center">1.19%</td><td align="center">0.754</td></tr>
-    <tr><th scope="row">Seed-Hard</th><td align="center">–</td><td align="center">14.67%</td><td align="center">0.722</td></tr>
-  </tbody>
-</table>
-
-WER is word error rate and CER is character error rate. Speaker similarity (SIM) is the cosine similarity between embeddings of ground-truth and synthesized speech. See Table 3 of the *Hojo-TTS-Light V2 Technical Report* for the comparison and evaluation setup.
-
-### Deployment efficiency
-
-<table align="center">
-  <thead>
-    <tr>
-      <th scope="col" align="center">Mean first-audio latency ↓</th>
-      <th scope="col" align="center">P50 ↓</th>
-      <th scope="col" align="center">P95 ↓</th>
-      <th scope="col" align="center">RTF ↓</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td align="center"><strong>11.9 ms</strong></td><td align="center"><strong>11.8 ms</strong></td><td align="center"><strong>12.3 ms</strong></td><td align="center"><strong>0.032</strong></td></tr>
-  </tbody>
-</table>
-
-Real-time factor (RTF) is synthesis time divided by generated audio duration. Results are from Table 5 of the technical report. Latency and throughput depend on hardware, runtime, and input.
-
-## Architecture and training
-
-A causal language model conditions a flow-matching Diffusion Transformer on the text, reference audio, and speaker embedding. A frozen acoustic codec decodes the resulting continuous VAE latents into 24 kHz audio. The continuous representation gives the generative head room to model fine acoustic detail.
-
-**Stop-Aware RL** trains the model to stop at the right point. It targets extra words or characters at the end of an utterance, missing final text, and excess audio duration. After supervised fine-tuning, this stage reduced Seed-EN WER from **2.25% to 1.85%** and Seed-ZH CER from **1.65% to 1.19%**.
-
-**Few-step distillation** gives developers a way to trade off sampling cost and voice similarity. In the report, a one-step student achieved **1.86% WER** on Seed-EN and **1.13% CER** on Seed-ZH, with lower speaker similarity than the 10-step teacher. See the [Hugging Face model card](https://huggingface.co/HojoAI/Hojo-TTS-Light) for the full breakdown.
-
-## Limitations
-
-V2 focuses on English and Mandarin. Very long sentences and utterances with large shifts in prosody can be challenging. Use reference recordings with the speaker's permission and disclose synthesized speech where listeners could mistake it for a real recording.
-
-## Technical report
-
-*Hojo-TTS-Light V2 Technical Report.*
-
-<!-- Release edit: Add the public report URL and citation after public author details are confirmed. Confirm license coverage for this V2 code and its model weights and add the applicable license link(s). -->
-
 
 ## Environment Setup
 
@@ -177,3 +131,24 @@ python infer.py \
   --reference_audio "${REFERENCE_AUDIO:-ref.wav}" \
   --output_path "${OUTPUT_AUDIO:-output.wav}"
 ```
+
+## Demo
+
+> Prompt samples are drawn from the seed-tts test set, and the synthesized results are shown below.
+
+<video controls width="720" src="./assets/demo.mp4"></video>
+
+
+## Citation
+TODO
+
+## Acknowledgements
+1. Our codec base is mainly borrowed from [X-Codec-2.0](https://github.com/zhenye234/X-Codec-2.0).
+2. Our TTS implementation is mainly borrowed from [CuteTTS](https://github.com/OPPO-Mente-Lab/CuteTTS).
+Special thanks to all authors of the works mentioned above.
+
+## License
+TODO
+
+## Prohibited use
+Use of our model must comply with all applicable laws and regulations and must not result in, involve, or facilitate any illegal, harmful, deceptive, fraudulent, or unauthorized activity. Prohibited uses include, without limitation, voice impersonation or cloning without explicit and lawful consent; misinformation, disinformation, or deception (including fake news, fraudulent calls, or presenting generated content as genuine recordings of real people or events); and the generation of unlawful, harmful, libelous, abusive, harassing, discriminatory, hateful, or privacy-invasive content. We disclaim all liability for any non-compliant use.
